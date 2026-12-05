@@ -1,0 +1,139 @@
+
+/* CUSTOMERS PAGE */
+
+.customers-page {
+  min-height: 100vh;
+  padding: 35px;
+  background: #f5f3ee;
+}
+
+.customers-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.customers-header h1 {
+  color: #0b1a2e;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.customers-header p {
+  color: #777;
+  font-size: 14px;
+}
+
+.customers-header button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  background: #0b1a2e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.customers-header button:hover {
+  background: #b77b46;
+}
+
+/* CUSTOMER STATS */
+
+.customer-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.customer-stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.customer-stat-card h3 {
+  color: #777;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.customer-stat-card h2 {
+  color: #0b1a2e;
+  font-size: 28px;
+}
+
+/* CUSTOMERS TABLE */
+
+.customers-table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.customers-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+}
+
+.customers-table th {
+  background: #0b1a2e;
+  color: white;
+  padding: 16px;
+  text-align: left;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.customers-table td {
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+  color: #444;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.customers-table tbody tr:hover {
+  background: #faf8f4;
+}
+
+.empty-customers {
+  background: white;
+  padding: 35px;
+  text-align: center;
+  color: #777;
+  border-radius: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .customers-page {
+    padding: 20px 12px;
+  }
+
+  .customers-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .customers-header h1 {
+    font-size: 23px;
+  }
+
+  .customer-stats {
+    grid-template-columns: 1fr;
+  }
+}
