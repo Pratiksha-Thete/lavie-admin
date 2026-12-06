@@ -106,6 +106,7 @@ const Products = () => {
             <th>Stock</th>
             <th>New Arrivals</th>
             <th>Best Sellers</th>
+            <th>Spotlight</th>
             <th>Action</th>
           </tr>
         </thead>
@@ -113,7 +114,7 @@ const Products = () => {
         <tbody>
           {products.length === 0 ? (
             <tr>
-              <td colSpan="7">No products found.</td>
+              <td colSpan="8">No products found.</td>
             </tr>
           ) : (
             products.map((product) => (
@@ -132,6 +133,10 @@ const Products = () => {
 
                 <td>
                   {product.isFeatured ? "Yes" : "No"}
+                </td>
+
+                <td>
+                  {product.isSpotlight ? "Yes" : "No"}
                 </td>
 
                 <td>

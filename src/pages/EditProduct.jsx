@@ -17,6 +17,7 @@ const EditProduct = () => {
     stock: "",
     isFeatured: false,
     isNewArrival: false,
+    isSpotlight: false,
   });
 
   const [image, setImage] = useState(null);
@@ -39,6 +40,7 @@ const EditProduct = () => {
           stock: product.stock ?? "",
           isFeatured: product.isFeatured || false,
           isNewArrival: product.isNewArrival || false,
+          isSpotlight: product.isSpotlight || false,
         });
 
         setCurrentImage(product.image || "");
@@ -85,6 +87,7 @@ const EditProduct = () => {
       productData.append("stock", Number(form.stock));
       productData.append("isFeatured", form.isFeatured);
       productData.append("isNewArrival", form.isNewArrival);
+      productData.append("isSpotlight", form.isSpotlight);
 
       // Add image only if a new one is selected
       if (image) {
@@ -98,6 +101,7 @@ const EditProduct = () => {
       navigate("/products");
     } catch (error) {
       console.error("Error updating product:", error);
+
       alert(
         error.response?.data?.message || "Failed to update product"
       );
@@ -238,6 +242,16 @@ const EditProduct = () => {
             onChange={handleChange}
           />
           Show in New Arrivals
+        </label>
+
+        <label>
+          <input
+            type="checkbox"
+            name="isSpotlight"
+            checked={form.isSpotlight}
+            onChange={handleChange}
+          />
+          Show in Spotlight
         </label>
 
         <button type="submit">
