@@ -17,7 +17,6 @@ const EditProduct = () => {
     stock: "",
     material: "",
     dimensions: "",
-    careInstructions: "",
     isFeatured: false,
     isNewArrival: false,
     isSpotlight: false,
@@ -55,7 +54,6 @@ const EditProduct = () => {
           stock: product.stock ?? "",
           material: product.material || "",
           dimensions: product.dimensions || "",
-          careInstructions: product.careInstructions || "",
           isFeatured: product.isFeatured || false,
           isNewArrival: product.isNewArrival || false,
           isSpotlight: product.isSpotlight || false,
@@ -223,10 +221,6 @@ const EditProduct = () => {
       // ADDITIONAL INFORMATION
       productData.append("material", form.material);
       productData.append("dimensions", form.dimensions);
-      productData.append(
-        "careInstructions",
-        form.careInstructions
-      );
 
       // FEATURES
       const featureList = features
@@ -570,12 +564,6 @@ const EditProduct = () => {
           rows="5"
         />
 
-        <textarea
-          name="careInstructions"
-          value={form.careInstructions}
-          onChange={handleChange}
-          placeholder="Care Instructions"
-        />
 
         {/* PRODUCT COLLECTIONS */}
 

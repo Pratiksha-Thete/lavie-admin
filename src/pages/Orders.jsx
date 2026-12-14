@@ -14,7 +14,9 @@ function Orders() {
   const fetchOrders = async () => {
     try {
       const response = await API.get("/orders");
-      setOrders(response.data);
+
+      const data = response.data;
+      setOrders(Array.isArray(data) ? data : data.orders || []);
     } catch (error) {
       console.error("Error fetching orders:", error);
       alert("Failed to load orders");
@@ -68,6 +70,7 @@ function Orders() {
                 <th>Payment</th>
                 <th>Order Status</th>
                 <th>Date</th>
+                <th>Action</th>
               </tr>
             </thead>
 
@@ -79,6 +82,7 @@ function Orders() {
                   <td>{order.email}</td>
                   <td>₹{order.totalAmount}</td>
                   <td>{order.paymentMethod}</td>
+
                   <td>
                     <select
                       value={order.orderStatus}
@@ -93,8 +97,21 @@ function Orders() {
                       <option value="Cancelled">Cancelled</option>
                     </select>
                   </td>
+
                   <td>
                     {new Date(order.createdAt).toLocaleDateString("en-IN")}
+                  </td>
+
+                  <td>
+                    <button
+                      className="view-order-btn"
+                      onClick={() =>
+                        navigate(`/order-details/${order._id}`)
+                      }
+                    >
+                      <Eye size={16} />
+                      View
+                    </button>
                   </td>
                 </tr>
               ))}

@@ -4,52 +4,82 @@ import {
   Package,
   ShoppingBag,
   Users,
-  LogOut
+  LogOut,
+  ChevronLeft,
+  ChevronRight
 } from "lucide-react";
 
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import "./Sidebar.css";
-const Sidebar = () => {
+
+const Sidebar = ({ isOpen, onToggle }) => {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleLogout = () => {
     localStorage.removeItem("adminToken");
     localStorage.removeItem("adminUser");
-
     navigate("/login", { replace: true });
   };
 
+  const isActive = (path) => location.pathname === path;
+
   return (
-    <aside className="sidebar">
-      <h2>LAVIE ADMIN</h2>
+    <>
+      {isOpen && (
+        <div
+          className="sidebar-overlay"
+          onClick={onToggle}
+        />
+      )}
 
-      <nav>
-        <Link to="/">
-          <LayoutDashboard size={18} />
-          Dashboard
-        </Link>
+      <aside className={`sidebar ${isOpen ? "sidebar-open" : "sidebar-closed"}`}>
 
-        <Link to="/products">
-          <Package size={18} />
-          Products
-        </Link>
+        <div className="sidebar-header">
+          {isOpen && <h2>LAVIE ADMIN</h2>}
 
-        <Link to="/orders">
-          <ShoppingBag size={18} />
-          Orders
-        </Link>
+          <button
+            className="sidebar-toggle-btn"
+            onClick={onToggle}
+            aria-label="Toggle sidebar"
+          >
+            {isOpen ? (
+              <ChevronLeft size={20} />
+            ) : (
+              <ChevronRight size={20} />
+            )}
+          </button>
+        </div>
 
-        <Link to="/users">
-          <Users size={18} />
-          Customers
-        </Link>
-      </nav>
+        <nav>
+          <Link to="/" className={isActive("/") ? "active" : ""}>
+            <LayoutDashboard size={20} />
+            {isOpen && <span>Dashboard</span>}
+          </Link>
 
-      <button className="sidebar-logout" onClick={handleLogout}>
-        <LogOut size={18} />
-        Logout
-      </button>
-    </aside>
+          <Link to="/products" className={isActive("/products") ? "active" : ""}>
+            <Package size={20} />
+            {isOpen && <span>Products</span>}
+          </Link>
+
+          <Link to="/orders" className={isActive("/orders") ? "active" : ""}>
+            <ShoppingBag size={20} />
+            {isOpen && <span>Orders</span>}
+          </Link>
+
+          <Link to="/users" className={isActive("/users") ? "active" : ""}>
+            <Users size={20} />
+            {isOpen && <span>Customers</span>}
+          </Link>
+        </nav>
+
+        <button className="sidebar-logout" onClick={handleLogout}>
+          <LogOut size={20} />
+          {isOpen && <span>Logout</span>}
+        </button>
+
+      </aside>
+    </>
   );
 };
 

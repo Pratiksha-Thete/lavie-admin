@@ -10,6 +10,8 @@ import OrderDetails from "./pages/OrderDetails";
 import Customers from "./pages/Customers";
 import Login from "./pages/Login";
 
+import AdminLayout from "./components/AdminLayout";
+
 import "./App.css";
 
 // Protect admin pages
@@ -27,77 +29,28 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-
         {/* Public Login Route */}
         <Route path="/login" element={<Login />} />
 
-        {/* Protected Admin Routes */}
+        {/* Protected Admin Routes with Shared Sidebar */}
         <Route
-          path="/"
           element={
             <ProtectedRoute>
-              <Dashboard />
+              <AdminLayout />
             </ProtectedRoute>
           }
-        />
-
-        <Route
-          path="/add-product"
-          element={
-            <ProtectedRoute>
-              <AddProduct />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/products"
-          element={
-            <ProtectedRoute>
-              <Products />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/edit-product/:id"
-          element={
-            <ProtectedRoute>
-              <EditProduct />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/orders"
-          element={
-            <ProtectedRoute>
-              <Orders />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/order-details/:id"
-          element={
-            <ProtectedRoute>
-              <OrderDetails />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/users"
-          element={
-            <ProtectedRoute>
-              <Customers />
-            </ProtectedRoute>
-          }
-        />
+        >
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/add-product" element={<AddProduct />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/edit-product/:id" element={<EditProduct />} />
+          <Route path="/orders" element={<Orders />} />
+          <Route path="/order-details/:id" element={<OrderDetails />} />
+          <Route path="/users" element={<Customers />} />
+        </Route>
 
         {/* Unknown routes */}
         <Route path="*" element={<Navigate to="/" replace />} />
-
       </Routes>
     </BrowserRouter>
   );

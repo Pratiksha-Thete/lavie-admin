@@ -16,7 +16,6 @@ function AddProduct() {
     stock: "",
     material: "",
     dimensions: "",
-    careInstructions: "",
     isFeatured: false,
     isNewArrival: false,
     isSpotlight: false,
@@ -225,10 +224,7 @@ function AddProduct() {
       // ADDITIONAL INFORMATION
       productData.append("material", formData.material);
       productData.append("dimensions", formData.dimensions);
-      productData.append(
-        "careInstructions",
-        formData.careInstructions
-      );
+      
 
       // FEATURES
       const featureList = features
@@ -570,12 +566,7 @@ function AddProduct() {
           rows="5"
         />
 
-        <textarea
-          name="careInstructions"
-          placeholder="Care Instructions"
-          value={formData.careInstructions}
-          onChange={handleChange}
-        />
+       
 
         {/* PRODUCT COLLECTIONS */}
 
