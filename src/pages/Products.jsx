@@ -54,14 +54,7 @@ const Products = () => {
   if (loading) {
     return (
       <div className="products-page">
-        <button
-          className="page-nav-btn"
-          onClick={() => navigate("/")}
-        >
-          <ArrowLeft size={18} />
-          Back to Dashboard
-        </button>
-
+       
         <h2>Loading products...</h2>
       </div>
     );
@@ -74,13 +67,7 @@ const Products = () => {
       <div className="products-header">
 
         <div>
-          <button
-            className="page-nav-btn"
-            onClick={() => navigate("/")}
-          >
-            <ArrowLeft size={18} />
-            Back to Dashboard
-          </button>
+         
 
           <h1>All Products</h1>
           <p>Manage your Lavie store products here.</p>

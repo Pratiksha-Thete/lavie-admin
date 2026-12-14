@@ -48,10 +48,6 @@ function Orders() {
           <p>View and manage customer orders.</p>
         </div>
 
-        <button onClick={() => navigate("/")}>
-          <ArrowLeft size={18} />
-          Back to Dashboard
-        </button>
       </div>
 
       {loading ? (
